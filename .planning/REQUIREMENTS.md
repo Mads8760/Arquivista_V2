@@ -32,14 +32,14 @@
 
 ### 4. Busca, Filtros e Análises do Archie (`SRCH` & `ANLZ`)
 
-- [ ] **SRCH-01**: Garantir busca literal segura (`regex=False`) nos filtros de título, autor e palavra-chave, sem erros ao digitar caracteres como `(`, `)`, `[`, `+`, `*`.
-- [ ] **SRCH-02**: Tornar todos os filtros textuais **insensíveis a maiúsculas e acentos** (`educacao` encontra `Educação`, `joao` encontra `João`).
-- [ ] **SRCH-03**: Suportar filtro de **ano** com validação amigável aceitando ano exato (`2023`) ou intervalo (`2020-2024`), sem falhar com entradas vazias ou inválidas.
-- [ ] **SRCH-04**: Persistir a ordenação escolhida na tabela no DataFrame filtrado, garantindo que a **exportação CSV** (`utf-8-sig`) respeite tanto os filtros quanto a ordenação ativa e inclua resumo/subpasta/palavras-chave formatadas.
-- [ ] **SRCH-05**: Abrir o PDF selecionado de forma **não bloqueante** (`os.startfile` no Windows, `subprocess.Popen` em Linux/macOS) usando o caminho real (incluindo subpastas).
-- [ ] **ANLZ-01**: Resgatar **contagem de frequência de termos** normalizada (sem acentos, case-insensitive, com remoção de stopwords).
-- [ ] **ANLZ-02**: Resgatar **análise de co-ocorrência de palavras-chave** (Top pares de temas que aparecem juntos nos artigos).
-- [ ] **ANLZ-03**: Resgatar **sugestão de temas e lacunas de pesquisa do Archie** (combinações de termos frequentes com baixa co-ocorrência + temas emergentes/únicos), separada da UI para ser 100% testável.
+- [x] **SRCH-01**: Garantir busca literal segura (`regex=False`) nos filtros de título, autor e palavra-chave, sem erros ao digitar caracteres como `(`, `)`, `[`, `+`, `*`.
+- [x] **SRCH-02**: Tornar todos os filtros textuais **insensíveis a maiúsculas e acentos** (`educacao` encontra `Educação`, `joao` encontra `João`).
+- [x] **SRCH-03**: Suportar filtro de **ano** com validação amigável aceitando ano exato (`2023`) ou intervalo (`2020-2024`), sem falhar com entradas vazias ou inválidas.
+- [x] **SRCH-04**: Persistir a ordenação escolhida na tabela no DataFrame filtrado, garantindo que a **exportação CSV** (`utf-8-sig`) respeite tanto os filtros quanto a ordenação ativa e inclua resumo/subpasta/palavras-chave formatadas.
+- [x] **SRCH-05**: Abrir o PDF selecionado de forma **não bloqueante** (`os.startfile` no Windows, `subprocess.Popen` em Linux/macOS) usando o caminho real (incluindo subpastas).
+- [x] **ANLZ-01**: Resgatar **contagem de frequência de termos** normalizada (sem acentos, case-insensitive, com remoção de stopwords).
+- [x] **ANLZ-02**: Resgatar **análise de co-ocorrência de palavras-chave** (Top pares de temas que aparecem juntos nos artigos).
+- [x] **ANLZ-03**: Resgatar **sugestão de temas e lacunas de pesquisa do Archie** (combinações de termos frequentes com baixa co-ocorrência + temas emergentes/únicos), separada da UI para ser 100% testável.
 
 ### 5. Nova Interface Desktop em CustomTkinter (`UI`)
 
@@ -66,7 +66,7 @@
 | REPO-01, REPO-02, REPO-03, REPO-04 | Fase 1 | Concluída |
 | EXTR-01, EXTR-02, EXTR-03, EXTR-04, EXTR-05, EXTR-06 | Fase 2 | Concluída |
 | PERF-01, PERF-02, PERF-03, PERF-04 | Fase 3 | Concluída |
-| SRCH-01, SRCH-02, SRCH-03, SRCH-04, SRCH-05, ANLZ-01, ANLZ-02, ANLZ-03 | Fase 4 | Pendente |
+| SRCH-01, SRCH-02, SRCH-03, SRCH-04, SRCH-05, ANLZ-01, ANLZ-02, ANLZ-03 | Fase 4 | Concluída |
 | UI-01, UI-02, UI-03, UI-04, UI-05, UI-06 | Fase 5 | Pendente |
 | DIST-01, DIST-02, DIST-03, DIST-04 | Fase 6 | Pendente |
 
