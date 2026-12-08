@@ -3,10 +3,10 @@
 ## Posição Atual
 
 - **Milestone:** v2.0
-- **Fase atual:** Fase 4 concluída (`PASSED`) — pronto para planejar Fase 5
-- **Plano atual:** —
-- **Status:** Fase 4 concluída e verificada (`04-VERIFICATION.md`: `PASSED`)
-- **Última atividade:** 2026-12-08 — Execução, fechamento do `GAP-01` (`abb5353`) e verificação independente da Fase 4 (`b470480`, `a5eb4ec`, `abb5353`, 77/77 testes passando sem warnings).
+- **Fase atual:** Fase 5 — Nova Interface Desktop (CustomTkinter) e Visualizações (`UI-01..06`)
+- **Plano atual:** `05-01-PLAN.md` e `05-02-PLAN.md` (aprovados pelo verificador)
+- **Status:** Fase 5 planejada e verificada (`PASS`), pronta para execução
+- **Última atividade:** 2026-12-08 — Planejamento e verificação goal-backward da Fase 5 concluídos (`PASS`).
 
 Progresso geral: `[███████░░░] 67% (4/6 fases)`
 
@@ -28,4 +28,4 @@ Progresso geral: `[███████░░░] 67% (4/6 fases)`
 
 ## Próxima Ação
 
-Executar `/gsd-plan-phase 5` para planejar a **Fase 5: Nova Interface Desktop (CustomTkinter) e Visualizações** (`UI-01..06`). Observação: instalar `sudo apt install python3-tk` no Linux caso deseje abrir a janela visualmente durante a Fase 5 (os módulos de estado/gráficos headless funcionam mesmo sem `tkinter`).
+Executar `/gsd-execute-phase 5` para executar os planos `05-01-PLAN.md` e `05-02-PLAN.md` da Fase 5.
