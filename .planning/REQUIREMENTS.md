@@ -9,10 +9,10 @@
 
 ### 1. Fundação e Higiene do Repositório (`REPO`)
 
-- [ ] **REPO-01**: Mover os 13 scripts históricos e protótipos para `legacy/` e remover todos os arquivos residuais `*:Zone.Identifier` do diretório de trabalho.
-- [ ] **REPO-02**: Estruturar o código ativo em pacote modular `src/arquivista/` (separando extração, cache, busca/análise, interface e empacotamento) e testes em `tests/`.
-- [ ] **REPO-03**: Criar `requirements.txt` (e `requirements-dev.txt` ou `pyproject.toml`) com versões fixadas/compatíveis para Python 3.12 (`pymupdf`, `pandas`, `Pillow`, `matplotlib`, `seaborn`, `customtkinter`, `pytest`).
-- [ ] **REPO-04**: Configurar ambiente de testes `pytest` executável de forma determinística (incluindo fixtures geradoras de PDFs sintéticos via `pymupdf`, sem depender do acervo privado de 408 PDFs).
+- [x] **REPO-01**: Mover os 13 scripts históricos e protótipos para `legacy/` e remover todos os arquivos residuais `*:Zone.Identifier` do diretório de trabalho.
+- [x] **REPO-02**: Estruturar o código ativo em pacote modular `src/arquivista/` (separando extração, cache, busca/análise, interface e empacotamento) e testes em `tests/`.
+- [x] **REPO-03**: Criar `requirements.txt` (e `requirements-dev.txt` ou `pyproject.toml`) com versões fixadas/compatíveis para Python 3.12 (`pymupdf`, `pandas`, `Pillow`, `matplotlib`, `seaborn`, `customtkinter`, `pytest`).
+- [x] **REPO-04**: Configurar ambiente de testes `pytest` executável de forma determinística (incluindo fixtures geradoras de PDFs sintéticos via `pymupdf`, sem depender do acervo privado de 408 PDFs).
 
 ### 2. Motor de Extração de PDFs (`EXTR`)
 
@@ -63,7 +63,7 @@
 
 | Requisito | Fase | Status |
 |-----------|------|--------|
-| REPO-01, REPO-02, REPO-03, REPO-04 | Fase 1 | Pendente |
+| REPO-01, REPO-02, REPO-03, REPO-04 | Fase 1 | Concluída |
 | EXTR-01, EXTR-02, EXTR-03, EXTR-04, EXTR-05, EXTR-06 | Fase 2 | Pendente |
 | PERF-01, PERF-02, PERF-03, PERF-04 | Fase 3 | Pendente |
 | SRCH-01, SRCH-02, SRCH-03, SRCH-04, SRCH-05, ANLZ-01, ANLZ-02, ANLZ-03 | Fase 4 | Pendente |

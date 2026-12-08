@@ -6,7 +6,7 @@ Transformação incremental do Agente Arquivista da v1.4 para a v2.0 em **6 fase
 
 ## Fases
 
-- [ ] **Fase 1: Fundação, Higiene do Repositório e Ambiente TDD** — Limpar legado/lixo do Windows, estruturar `src/arquivista/` + `tests/` + `legacy/` e configurar `.venv` + `pytest`.
+- [x] **Fase 1: Fundação, Higiene do Repositório e Ambiente TDD** — Limpar legado/lixo do Windows, estruturar `src/arquivista/` + `tests/` + `legacy/` e configurar `.venv` + `pytest`.
 - [ ] **Fase 2: Motor de Extração de PDFs Robusto** — Reconstruir a extração com `pymupdf` (título por layout, autores com acentos, ano validado, palavras-chave multi-linha + stopwords reais, resumo/abstract).
 - [ ] **Fase 3: Escala, Subpastas e Cache Local (SQLite)** — Suporte recursivo a subpastas, cache incremental SQLite por caminho/tamanho/`mtime` e execução assíncrona cancelável.
 - [ ] **Fase 4: Motor de Busca, Filtros e Análises do Archie** — Filtros literais e sem acentos, intervalo de anos, ordenação/CSV sincronizados, co-ocorrência de termos e sugestão de temas.
@@ -84,7 +84,7 @@ Transformação incremental do Agente Arquivista da v1.4 para a v2.0 em **6 fase
 
 | Fase | Status | Requisitos | Progresso |
 |------|--------|------------|-----------|
-| 1. Fundação, Higiene e TDD | Planejada (2 planos) | 4 | 0% |
+| 1. Fundação, Higiene e TDD | Concluída (2/2 planos) | 4 | 100% |
 | 2. Motor de Extração de PDFs | Pendente | 6 | 0% |
 | 3. Escala, Subpastas e Cache | Pendente | 4 | 0% |
 | 4. Busca, Filtros e Análises | Pendente | 8 | 0% |
