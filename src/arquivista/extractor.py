@@ -162,11 +162,19 @@ def extract_authors_from_layout(page: pymupdf.Page, title: str = "") -> str:
     return " | ".join(authors)
 
 
-def extract_pdf_metadata(pdf_path: Path | str, *, max_pages: int = 3) -> ArticleRecord:
+def extract_pdf_metadata(
+    pdf_path: Path | str,
+    *,
+    relative_path: str | None = None,
+    max_pages: int = 3,
+) -> ArticleRecord:
     """Extract structured academic metadata from a PDF with early-stop page reading."""
     path = Path(pdf_path)
+    rel_path = relative_path if relative_path is not None else path.name
     try:
         with pymupdf.open(path) as doc:
+            if doc.needs_pass:
+                raise ValueError("PDF protegido por senha")
             metadata = doc.metadata or {}
             first_page = doc[0]
             first_page_text = unicodedata.normalize("NFKC", first_page.get_text("text"))
@@ -206,6 +214,7 @@ def extract_pdf_metadata(pdf_path: Path | str, *, max_pages: int = 3) -> Article
                 palavras_chave=tuple(palavras_chave),
                 resumo=resumo,
                 erro=None,
+                caminho_relativo=rel_path,
             )
     except Exception as exc:
         return ArticleRecord(
@@ -217,6 +226,7 @@ def extract_pdf_metadata(pdf_path: Path | str, *, max_pages: int = 3) -> Article
             palavras_chave=(),
             resumo="",
             erro=str(exc),
+            caminho_relativo=rel_path,
         )
 
 

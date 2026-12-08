@@ -29,6 +29,7 @@ def make_academic_pdf(tmp_path: Path) -> Callable[..., Path]:
         header_text: str | None = None,
         institution_lines: list[str] | None = None,
         extra_pages: list[str] | None = None,
+        subdir: str | Path | None = None,
     ) -> Path:
         blocks: list[str] = []
 
@@ -68,7 +69,12 @@ def make_academic_pdf(tmp_path: Path) -> Callable[..., Path]:
             )
 
         html_body = "\n".join(blocks)
-        pdf_path = tmp_path / filename
+        if subdir is not None:
+            target_dir = tmp_path / subdir
+            target_dir.mkdir(parents=True, exist_ok=True)
+            pdf_path = target_dir / filename
+        else:
+            pdf_path = tmp_path / filename
 
         doc = pymupdf.open()
         try:

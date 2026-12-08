@@ -17,3 +17,4 @@ class ArticleRecord:
     palavras_chave: tuple[str, ...]
     resumo: str
     erro: str | None = None
+    caminho_relativo: str = ""
