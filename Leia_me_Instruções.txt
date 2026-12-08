@@ -1,22 +1,60 @@
 ============================================================
-  Bem-vindo(a) ao Agente Arquivista (Versão de Testes)
+  Bem-vindo(a) ao Agente Arquivista — Versão 2.0
 ============================================================
 
 Olá! Tudo bem?
 
-Agradeço demais por toparem participar dessa experiêmcia. Desenvolvi essa ferramenta para auxulia-los em pesquisas academicas, com o intuito de contribuir para tal e enriquecer nosso conhecimento. 
-Por favor apreciem sem moderação o agente arquivista. Ele foi pensado para ajuda-los.
+Agradeço demais por participar desta experiência! Desenvolvi esta
+ferramenta para auxiliá-los em pesquisas acadêmicas, com o intuito
+de facilitar o acesso aos artigos, economizar tempo na revisão
+bibliográfica e enriquecer o nosso conhecimento.
+Por favor, apreciem sem moderação o Agente Arquivista. Ele foi
+pensado especialmente para ajudar vocês!
 
 
 ------------------------------------
-O que é o Agente Arquivista?
+O que é o Agente Arquivista v2.0?
 ------------------------------------
 
-O Agente Arquivista é o seu novo assistente de pesquisa pessoal. Ele foi criado para te ajudar a explorar, filtrar e analisar visualmente a nossa biblioteca de artigos acadêmicos. O objetivo é tornar sua busca por referências mais rápida, intuitiva e produtiva.
+O Agente Arquivista é o seu assistente pessoal de pesquisa offline
+(não precisa de internet para funcionar). Ele lê, cataloga, filtra
+e analisa visualmente a nossa biblioteca de artigos acadêmicos em
+PDF, tornando a busca por referências muito mais rápida, intuitiva
+e produtiva.
 
-Nosso mascote, o Archie, estará lá no topo da janela para te acompanhar nesta jornada pelo conhecimento!
+Nosso mascote, o Archie, continua lá no topo da janela acompanhando
+você nesta jornada pelo conhecimento!
 
-Os arquivos em Pdfs são de tematicas em torno da demandas que vocês comentaram nas aulas. 
+
+------------------------------------
+Novidades da Versão 2.0
+------------------------------------
+
+* Leitura de subpastas: agora você pode organizar seus PDFs em
+  subpastas por tema ou ano — o Archie encontra todos automaticamente!
+* Cache local inteligente: da segunda vez que você abrir a mesma
+  pasta de artigos, os PDFs inalterados carregam quase instantaneamente
+  a partir do cache local (sem precisar ler os 408+ arquivos de novo).
+  Caso queira forçar a releitura completa, basta marcar a opção
+  "Reprocessar tudo (ignorar cache)".
+* Cancelamento seguro: você pode interromper um processamento longo
+  a qualquer momento pelo botão "Cancelar".
+* Extração aprimorada: reconhecimento melhorado de títulos, autores
+  com acentos (João, Mônica, André, César), ano real de publicação,
+  palavras-chave em várias linhas e resumo (abstract).
+* Filtros em tempo real e sem acento: basta digitar! Pesquisar
+  "educacao" encontra "Educação", e no campo Ano você pode digitar
+  um ano exato (ex.: 2024) ou um intervalo (ex.: 2020-2024).
+* Painel de Detalhes e Resumo: ao clicar em qualquer artigo na tabela,
+  o painel ao lado exibe título completo, autores, palavras-chave e
+  o Resumo extraído, com botão direto para abrir o PDF.
+* Nova aba "Insights do Archie": mostra os termos mais frequentes,
+  pares de palavras-chave que aparecem juntos (co-ocorrência) e
+  sugestões de temas e lacunas de pesquisa!
+* Gráficos de alto contraste e exportação CSV: gráficos redesenhados
+  para leitura confortável e exportação em CSV (compatível com Excel)
+  respeitando exatamente os filtros e a ordenação escolhidos.
+
 
 ------------------------------------
 Como Começar (Passo a Passo)
@@ -24,50 +62,47 @@ Como Começar (Passo a Passo)
 
 É muito simples! Siga estes 4 passos:
 
-1.  **Execute o Programa:** Dê dois cliques no arquivo `Arquivista.exe`.
-    (AVISO: Como este é um programa novo, é possível que seu Windows ou antivírus mostre um alerta de segurança. Isso é normal. Se acontecer, clique em "Mais informações" e depois em "Executar mesmo assim". É seguro! Eu testei na minha maquina e passou :D)
+1. Execute o Programa: dê dois cliques no arquivo `Arquivista.exe`.
+   (AVISO: Como é um programa independente sem assinatura comercial,
+   o Windows SmartScreen pode exibir um alerta de segurança na
+   primeira execução. Clique em "Mais informações" e depois em
+   "Executar mesmo assim".)
 
-2.  **Selecione a Pasta:** Com o programa aberto, a primeira coisa a fazer é clicar no botão "Procurar".
+2. Selecione a Pasta: clique em "Procurar" e escolha a pasta onde
+   estão os artigos em PDF (incluindo eventuais subpastas).
 
-3.  **Carregue os Artigos:** Uma janela se abrirá. Nela, selecione a pasta "Artigos" que veio junto neste pacote e clique em "Selecionar Pasta".
+3. Processe os Dados: clique em "Processar PDFs". A barra de progresso
+   mostrará os artigos sendo catalogados (ou recuperados do cache).
+   Aguarde a mensagem de conclusão.
 
-4.  **Processe os Dados:** Agora, clique no grande botão "Processar PDFs". Uma barra de progresso aparecerá enquanto o Archie lê e cataloga todos os 408 artigos. Aguarde um momento até a mensagem "Processamento concluído!" aparecer.
-
-Pronto! A Arquivista está carregada e pronta para sua pesquisa.
+4. Explore, Filtre e Analise:
+   * Filtros em tempo real: digite no Título, Autor, Ano (2024 ou
+     2020-2024) ou Palavras-chave (separe vários termos por vírgula).
+   * Tabela e Detalhes:
+       - Clique nos cabeçalhos ("Arquivo", "Título", "Autor", "Ano")
+         para ordenar (as setas ▲/▼ indicam a direção).
+       - Clique em uma linha para ler o Resumo e detalhes ao lado.
+       - Dê um duplo-clique na linha (ou clique em "Abrir PDF Original")
+         para abrir o artigo no seu leitor de PDF padrão.
+   * Visualização Gráfica: confira os gráficos de Top Autores, Top
+     Anos e Top Palavras-Chave (atualizados automaticamente pelos filtros).
+   * Insights do Archie: descubra conexões entre temas e ideias de
+     pesquisa a partir dos artigos filtrados.
+   * Exportar CSV: salve a lista filtrada e ordenada em `.csv` pronto
+     para abrir no Excel com acentos preservados.
 
 
 ------------------------------------
-Explorando a Ferramenta
+Feedback e Sugestões
 ------------------------------------
 
-* **Abas de Controle:** No topo, você tem abas para selecionar a pasta, processar ou filtrar os dados.
+Sua opinião continua sendo essencial para evoluir esta ferramenta!
+Por favor, envie suas impressões, dúvidas e sugestões para:
+[madelu.lopes@uece.br]
 
-* **Tabela de Resultados:**
-    * **Ordenar:** Clique nos cabeçalhos ("Título", "Autor", "Ano") para ordenar a lista.
-    * **Abrir o PDF:** Dê um **duplo-clique** em qualquer linha da tabela para abrir o artigo original no seu leitor de PDF padrão!
-
-* **Aba de Visualização Gráfica:** Explore os gráficos que mostram os autores mais publicados, os anos com mais artigos e as palavras-chave mais comuns.
-
-* **Filtros:** Use a aba "Filtros de Análise" para refinar sua busca por título, autor, ano ou palavras-chave.
-
-
-------------------------------------
-Sua Missão: Testar e Dar Feedback!
-------------------------------------
-
-Esta é uma versão de testes, e sua opinião é extremamente valiosa para mim. Enquanto utiliza a ferramenta, por favor, observe:
-
-* Foi fácil de usar?
-* Você encontrou algum erro ou comportamento estranho?
-* A extração de dados (título, autor) pareceu correta para os artigos que você conhece?
-* Existe alguma funcionalidade que você sentiu falta e gostaria de ver no futuro?
-
-Por favor, envie suas impressões, críticas e sugestões para [madelu.lopes@uece.br] . Todo feedback nos ajudará a construir uma ferramenta ainda melhor.
-
-
-Obrigado(a) pela colaboração e boa pesquisa!
+Obrigado(a) pela colaboração e ótima pesquisa!
 
 Atenciosamente,
 
-[Professora Especialista Madelu Lopes]
+Professora Especialista Madelu Lopes
 e o Agente Archie

@@ -150,3 +150,77 @@ def test_theme_and_app_use_centralized_path_helpers() -> None:
     assert "get_icon_path" in app_name_calls
     assert "iconbitmap" in app_attr_calls
     assert "win32" in app_src
+
+
+def test_windows_build_script_exists_and_invokes_pytest_and_spec() -> None:
+    base = get_base_dir()
+    script_path = base / "scripts" / "build_windows.ps1"
+    assert script_path.is_file()
+
+    content = script_path.read_text(encoding="utf-8")
+    # Pure ASCII avoids mojibake in Windows PowerShell 5.1
+    assert content.isascii()
+    assert '$ErrorActionPreference = "Stop"' in content
+    assert "$PSScriptRoot" in content
+    assert "$LASTEXITCODE" in content
+    assert "requirements-dev.txt" in content
+    assert "pyinstaller" in content.lower()
+    assert "pytest" in content
+    assert "pyinstaller --clean --noconfirm Arquivista.spec" in content
+    assert "dist\\Arquivista.exe" in content
+
+
+def test_github_actions_windows_workflow_is_well_formed() -> None:
+    base = get_base_dir()
+    wf_path = base / ".github" / "workflows" / "build-windows.yml"
+    assert wf_path.is_file()
+
+    content = wf_path.read_text(encoding="utf-8")
+    assert "\t" not in content
+    assert "workflow_dispatch:" in content
+    assert "runs-on: windows-latest" in content
+    assert "shell: pwsh" in content
+    assert 'python-version: "3.12"' in content
+    assert "pytest -v -W error" in content
+    assert "pyinstaller --clean --noconfirm Arquivista.spec" in content
+    assert "actions/upload-artifact@v4" in content
+    assert "Arquivista.exe" in content
+    assert "Leia_me_Instruções.txt" in content
+
+
+def test_user_instructions_and_readme_document_v2_features() -> None:
+    base = get_base_dir()
+    leia_me = (base / "Leia_me_Instruções.txt").read_text(encoding="utf-8")
+    readme_path = base / "README.md"
+    assert readme_path.is_file()
+    readme = readme_path.read_text(encoding="utf-8")
+
+    # Leia_me_Instruções.txt preserves authorship/feedback and documents v2.0 features
+    for required in (
+        "2.0",
+        "Madelu Lopes",
+        "madelu.lopes@uece.br",
+        "Archie",
+        "subpastas",
+        "cache",
+        "Reprocessar",
+        "acento",
+        "2020-2024",
+        "Detalhes",
+        "Resumo",
+        "Insights do Archie",
+        "CSV",
+    ):
+        assert required.lower() in leia_me.lower(), f"Missing '{required}' in Leia_me_Instruções.txt"
+
+    # README.md documents architecture, dev/test workflow, and Windows build options
+    for required in (
+        "2.0",
+        "src/arquivista",
+        "python -m arquivista",
+        "pytest",
+        "scripts/build_windows.ps1",
+        "GitHub Actions",
+        "Arquivista.exe",
+    ):
+        assert required in readme, f"Missing '{required}' in README.md"
