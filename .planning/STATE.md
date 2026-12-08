@@ -3,10 +3,10 @@
 ## Posição Atual
 
 - **Milestone:** v2.0
-- **Fase atual:** Fase 1 concluída (`PASSED`) — pronto para planejar Fase 2
-- **Plano atual:** —
-- **Status:** Fase 1 concluída e verificada (`01-VERIFICATION.md`: `PASSED`)
-- **Última atividade:** 2026-12-08 — Execução e verificação independente da Fase 1 (`fa842d1`, `39b33a3`, 5/5 testes passando sem warnings).
+- **Fase atual:** Fase 2 — Motor de Extração de PDFs Robusto (`EXTR-01..06`)
+- **Plano atual:** `02-01-PLAN.md` e `02-02-PLAN.md` (aprovados pelo verificador)
+- **Status:** Fase 2 planejada e verificada (`PASS`), pronta para execução
+- **Última atividade:** 2026-12-08 — Planejamento e verificação goal-backward da Fase 2 concluídos (`PASS`).
 
 Progresso geral: `[██░░░░░░░░] 17% (1/6 fases)`
 
@@ -26,4 +26,4 @@ Progresso geral: `[██░░░░░░░░] 17% (1/6 fases)`
 
 ## Próxima Ação
 
-Executar `/gsd-plan-phase 2` para planejar a **Fase 2: Motor de Extração de PDFs Robusto** (`EXTR-01..06`).
+Executar `/gsd-execute-phase 2` para executar os planos `02-01-PLAN.md` e `02-02-PLAN.md` da Fase 2.
