@@ -43,12 +43,12 @@
 
 ### 5. Nova Interface Desktop em CustomTkinter (`UI`)
 
-- [ ] **UI-01**: Construir interface moderna em **CustomTkinter** com paleta inspirada no tema Archie (tons quentes/terrosos com alto contraste WCAG para leitura confortável) e suporte consistente de estilos (corrigindo `Header.TFrame` e textos de status).
-- [ ] **UI-02**: Exibir cabeçalho com o mascote **Archie** (carregando `assets/mascote.png` via helper compatível com `sys._MEIPASS`, com fallback visual limpo caso a imagem não esteja presente).
-- [ ] **UI-03**: Implementar **filtros em tempo real** (com debounce curto) na área de busca, sem sobrescrever incorretamente mensagens de status ao trocar de pasta.
-- [ ] **UI-04**: Exibir tabela de resultados com colunas formatadas (ano sem `.0`/`nan`, indicação visual de ordenação) + **painel lateral/inferior de detalhes do artigo selecionado** (título completo, autores, ano, palavras-chave, resumo/abstract e botão/duplo-clique para abrir PDF).
-- [ ] **UI-05**: Reformular aba de **Visualização Gráfica** (Top Autores, Top Anos, Top Palavras-Chave) com alto contraste nos rótulos, truncamento inteligente de textos longos, layout sem sobreposição e atualização reativa aos filtros.
-- [ ] **UI-06**: Adicionar aba/painel **Insights do Archie** exibindo co-ocorrência de palavras-chave e sugestões de temas de pesquisa, além de garantir encerramento limpo da aplicação (`plt.close`, cancelamento de `after` e thread).
+- [x] **UI-01**: Construir interface moderna em **CustomTkinter** com paleta inspirada no tema Archie (tons quentes/terrosos com alto contraste WCAG para leitura confortável) e suporte consistente de estilos (corrigindo `Header.TFrame` e textos de status).
+- [x] **UI-02**: Exibir cabeçalho com o mascote **Archie** (carregando `assets/mascote.png` via helper compatível com `sys._MEIPASS`, com fallback visual limpo caso a imagem não esteja presente).
+- [x] **UI-03**: Implementar **filtros em tempo real** (com debounce curto) na área de busca, sem sobrescrever incorretamente mensagens de status ao trocar de pasta.
+- [x] **UI-04**: Exibir tabela de resultados com colunas formatadas (ano sem `.0`/`nan`, indicação visual de ordenação) + **painel lateral/inferior de detalhes do artigo selecionado** (título completo, autores, ano, palavras-chave, resumo/abstract e botão/duplo-clique para abrir PDF).
+- [x] **UI-05**: Reformular aba de **Visualização Gráfica** (Top Autores, Top Anos, Top Palavras-Chave) com alto contraste nos rótulos, truncamento inteligente de textos longos, layout sem sobreposição e atualização reativa aos filtros.
+- [x] **UI-06**: Adicionar aba/painel **Insights do Archie** exibindo co-ocorrência de palavras-chave e sugestões de temas de pesquisa, além de garantir encerramento limpo da aplicação (`plt.close`, cancelamento de `after` e thread).
 
 ### 6. Empacotamento e Distribuição (`DIST`)
 
@@ -67,7 +67,7 @@
 | EXTR-01, EXTR-02, EXTR-03, EXTR-04, EXTR-05, EXTR-06 | Fase 2 | Concluída |
 | PERF-01, PERF-02, PERF-03, PERF-04 | Fase 3 | Concluída |
 | SRCH-01, SRCH-02, SRCH-03, SRCH-04, SRCH-05, ANLZ-01, ANLZ-02, ANLZ-03 | Fase 4 | Concluída |
-| UI-01, UI-02, UI-03, UI-04, UI-05, UI-06 | Fase 5 | Pendente |
+| UI-01, UI-02, UI-03, UI-04, UI-05, UI-06 | Fase 5 | Concluída |
 | DIST-01, DIST-02, DIST-03, DIST-04 | Fase 6 | Pendente |
 
 **Cobertura:** 32 requisitos mapeados em 6 fases (100%).
