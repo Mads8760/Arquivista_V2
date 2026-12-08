@@ -52,10 +52,10 @@
 
 ### 6. Empacotamento e Distribuição (`DIST`)
 
-- [ ] **DIST-01**: Centralizar resolução de recursos empacotados (`sys._MEIPASS`) incluindo `assets/mascote.png` e temas do CustomTkinter.
-- [ ] **DIST-02**: Criar arquivo `Arquivista.spec` reproduzível e script de build documentado para gerar `Arquivista.exe` no Windows (incluindo coleta de dados do `customtkinter` e `assets/`).
-- [ ] **DIST-03**: Adicionar workflow opcional de GitHub Actions (`windows-latest`) para gerar `Arquivista.exe` automaticamente a partir do repositório Linux.
-- [ ] **DIST-04**: Atualizar [Leia_me_Instruções.txt](file:///home/mads/Agente_Arquivista_teste/Leia_me_Instruções.txt) (e `README.md`) refletindo todos os recursos da v2.0 (subpastas, cache, filtros sem acentos/intervalo, painel de detalhes e Insights do Archie).
+- [x] **DIST-01**: Centralizar resolução de recursos empacotados (`sys._MEIPASS`) incluindo `assets/mascote.png` e temas do CustomTkinter.
+- [x] **DIST-02**: Criar arquivo `Arquivista.spec` reproduzível e script de build documentado para gerar `Arquivista.exe` no Windows (incluindo coleta de dados do `customtkinter` e `assets/`).
+- [x] **DIST-03**: Adicionar workflow opcional de GitHub Actions (`windows-latest`) para gerar `Arquivista.exe` automaticamente a partir do repositório Linux.
+- [x] **DIST-04**: Atualizar [Leia_me_Instruções.txt](file:///home/mads/Agente_Arquivista_teste/Leia_me_Instruções.txt) (e `README.md`) refletindo todos os recursos da v2.0 (subpastas, cache, filtros sem acentos/intervalo, painel de detalhes e Insights do Archie).
 
 ---
 
@@ -68,6 +68,6 @@
 | PERF-01, PERF-02, PERF-03, PERF-04 | Fase 3 | Concluída |
 | SRCH-01, SRCH-02, SRCH-03, SRCH-04, SRCH-05, ANLZ-01, ANLZ-02, ANLZ-03 | Fase 4 | Concluída |
 | UI-01, UI-02, UI-03, UI-04, UI-05, UI-06 | Fase 5 | Concluída |
-| DIST-01, DIST-02, DIST-03, DIST-04 | Fase 6 | Pendente |
+| DIST-01, DIST-02, DIST-03, DIST-04 | Fase 6 | Concluída |
 
 **Cobertura:** 32 requisitos mapeados em 6 fases (100%).
