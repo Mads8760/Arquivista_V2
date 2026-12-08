@@ -133,6 +133,21 @@ def test_filter_articles_is_accent_and_case_insensitive_and_handles_edge_cases(
     with pytest.raises(ValueError, match="2023"):
         filter_articles(empty_df, FilterCriteria(ano="invalido"))
 
+    # Regression GAP-01: combined filter reducing to 0 rows + palavras_chave must preserve columns
+    zero_combined = filter_articles(
+        df, FilterCriteria(titulo="nao_existe_em_lugar_algum", palavras_chave="educacao")
+    )
+    assert zero_combined.empty
+    assert list(zero_combined.columns) == list(df.columns)
+    assert str(zero_combined["ano"].dtype) == "Int64"
+    assert sort_articles(zero_combined, "ano").empty
+    csv_zero = export_articles_csv(zero_combined, tmp_path / "zero_combined.csv")
+    assert csv_zero.is_file()
+
+    # Sorting by palavras_chave column keeps empty/null keywords last
+    by_kw_sorted = sort_articles(df, "palavras_chave", ascending=True)
+    assert list(by_kw_sorted["arquivo"]) == ["artigo_ia.pdf", "educacao.pdf", "sem_ano.pdf"]
+
 
 def test_parse_year_filter_and_filter_articles_exact_range_and_empty() -> None:
     from arquivista.search import (

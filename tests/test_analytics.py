@@ -110,8 +110,27 @@ def test_suggest_research_topics_finds_gaps_emerging_and_deep_dives_without_star
 
     deep_dives = [item for item in first if item.categoria == "aprofundamento"]
     assert deep_dives[0].termos == ("Educação",)
+    assert "3 artigos" in deep_dives[0].mensagem
 
     assert suggest_research_topics(records, max_suggestions=0) == []
+
+    # Co-occurring pair (>= 2) must be excluded from gap suggestions, and singular '1 artigo' wording
+    co_records = [
+        _rec("c1.pdf", ("Educação", "Bibliotecas")),
+        _rec("c2.pdf", ("Educação", "Bibliotecas")),
+        _rec("c3.pdf", ("IA",)),
+        _rec("c4.pdf", ("IA",)),
+    ]
+    co_suggestions = suggest_research_topics(co_records, max_suggestions=5)
+    co_gaps = [item.termos for item in co_suggestions if item.categoria == "lacuna"]
+    assert ("Bibliotecas", "Educação") not in co_gaps
+    assert ("Bibliotecas", "IA") in co_gaps or ("Educação", "IA") in co_gaps
+
+    single_record = [_rec("s1.pdf", ("Acessibilidade",))]
+    single_suggestions = suggest_research_topics(single_record, max_suggestions=5)
+    single_deep = [item for item in single_suggestions if item.categoria == "aprofundamento"]
+    assert len(single_deep) == 1
+    assert "1 artigo)" in single_deep[0].mensagem
 
 
 def test_analytics_functions_handle_empty_library_and_have_no_ui_imports() -> None:

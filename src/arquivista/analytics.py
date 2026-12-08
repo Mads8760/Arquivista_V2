@@ -160,7 +160,8 @@ def suggest_research_topics(
             termos=(canonical[key],),
             mensagem=(
                 f"Aprofunde a revisão em '{canonical[key]}' "
-                f"(um dos temas mais recorrentes, presente em {doc_freq[key]} artigos)."
+                f"(um dos temas mais recorrentes, presente em {doc_freq[key]} "
+                f"{'artigo' if doc_freq[key] == 1 else 'artigos'})."
             ),
         )
         for key in ordered_all[:3]

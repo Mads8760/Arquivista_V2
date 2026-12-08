@@ -140,19 +140,24 @@ def filter_articles(df: pd.DataFrame, criteria: FilterCriteria) -> pd.DataFrame:
         start, end = year_range
         result = result[result["ano"].notna() & result["ano"].between(start, end)]
 
-    if criteria.palavras_chave.strip():
+    if criteria.palavras_chave.strip() and not result.empty:
         terms = [
             normalize_text(part)
             for part in _KEYWORD_FILTER_SPLIT_RE.split(criteria.palavras_chave)
             if normalize_text(part)
         ]
         if terms:
-            mask = result["palavras_chave"].apply(
-                lambda cell: any(
-                    term in normalize_text(kw)
-                    for kw in _iter_keywords(cell)
-                    for term in terms
-                )
+            mask = pd.Series(
+                [
+                    any(
+                        term in normalize_text(kw)
+                        for kw in _iter_keywords(cell)
+                        for term in terms
+                    )
+                    for cell in result["palavras_chave"]
+                ],
+                index=result.index,
+                dtype=bool,
             )
             result = result[mask]
 
