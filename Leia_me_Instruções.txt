@@ -1,0 +1,73 @@
+============================================================
+  Bem-vindo(a) ao Agente Arquivista (Versão de Testes)
+============================================================
+
+Olá! Tudo bem?
+
+Agradeço demais por toparem participar dessa experiêmcia. Desenvolvi essa ferramenta para auxulia-los em pesquisas academicas, com o intuito de contribuir para tal e enriquecer nosso conhecimento. 
+Por favor apreciem sem moderação o agente arquivista. Ele foi pensado para ajuda-los.
+
+
+------------------------------------
+O que é o Agente Arquivista?
+------------------------------------
+
+O Agente Arquivista é o seu novo assistente de pesquisa pessoal. Ele foi criado para te ajudar a explorar, filtrar e analisar visualmente a nossa biblioteca de artigos acadêmicos. O objetivo é tornar sua busca por referências mais rápida, intuitiva e produtiva.
+
+Nosso mascote, o Archie, estará lá no topo da janela para te acompanhar nesta jornada pelo conhecimento!
+
+Os arquivos em Pdfs são de tematicas em torno da demandas que vocês comentaram nas aulas. 
+
+------------------------------------
+Como Começar (Passo a Passo)
+------------------------------------
+
+É muito simples! Siga estes 4 passos:
+
+1.  **Execute o Programa:** Dê dois cliques no arquivo `Arquivista.exe`.
+    (AVISO: Como este é um programa novo, é possível que seu Windows ou antivírus mostre um alerta de segurança. Isso é normal. Se acontecer, clique em "Mais informações" e depois em "Executar mesmo assim". É seguro! Eu testei na minha maquina e passou :D)
+
+2.  **Selecione a Pasta:** Com o programa aberto, a primeira coisa a fazer é clicar no botão "Procurar".
+
+3.  **Carregue os Artigos:** Uma janela se abrirá. Nela, selecione a pasta "Artigos" que veio junto neste pacote e clique em "Selecionar Pasta".
+
+4.  **Processe os Dados:** Agora, clique no grande botão "Processar PDFs". Uma barra de progresso aparecerá enquanto o Archie lê e cataloga todos os 408 artigos. Aguarde um momento até a mensagem "Processamento concluído!" aparecer.
+
+Pronto! A Arquivista está carregada e pronta para sua pesquisa.
+
+
+------------------------------------
+Explorando a Ferramenta
+------------------------------------
+
+* **Abas de Controle:** No topo, você tem abas para selecionar a pasta, processar ou filtrar os dados.
+
+* **Tabela de Resultados:**
+    * **Ordenar:** Clique nos cabeçalhos ("Título", "Autor", "Ano") para ordenar a lista.
+    * **Abrir o PDF:** Dê um **duplo-clique** em qualquer linha da tabela para abrir o artigo original no seu leitor de PDF padrão!
+
+* **Aba de Visualização Gráfica:** Explore os gráficos que mostram os autores mais publicados, os anos com mais artigos e as palavras-chave mais comuns.
+
+* **Filtros:** Use a aba "Filtros de Análise" para refinar sua busca por título, autor, ano ou palavras-chave.
+
+
+------------------------------------
+Sua Missão: Testar e Dar Feedback!
+------------------------------------
+
+Esta é uma versão de testes, e sua opinião é extremamente valiosa para mim. Enquanto utiliza a ferramenta, por favor, observe:
+
+* Foi fácil de usar?
+* Você encontrou algum erro ou comportamento estranho?
+* A extração de dados (título, autor) pareceu correta para os artigos que você conhece?
+* Existe alguma funcionalidade que você sentiu falta e gostaria de ver no futuro?
+
+Por favor, envie suas impressões, críticas e sugestões para [madelu.lopes@uece.br] . Todo feedback nos ajudará a construir uma ferramenta ainda melhor.
+
+
+Obrigado(a) pela colaboração e boa pesquisa!
+
+Atenciosamente,
+
+[Professora Especialista Madelu Lopes]
+e o Agente Archie
