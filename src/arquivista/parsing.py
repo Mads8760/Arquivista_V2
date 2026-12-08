@@ -69,7 +69,7 @@ _YEAR_RE = re.compile(r"\b(19\d{2}|20\d{2})\b")
 _PDF_DATE_RE = re.compile(r"D:(\d{4})")
 
 _KEYWORDS_LABEL_RE = re.compile(
-    r"(?:palavras[- ]?chave|keywords?|key[- ]?words|termos[- ]?chave)\s*[:\-–—]?\s*",
+    r"^(?:palavras[- ]?chave|keywords?|key[- ]?words|termos[- ]?chave)(?:\s*[:\-–—]\s*(.*)|\s*)$",
     re.IGNORECASE,
 )
 _SECTION_BOUNDARY_RE = re.compile(
@@ -174,10 +174,10 @@ def extract_keywords(text: str) -> list[str]:
     for line in lines:
         stripped = line.strip()
         if not collecting:
-            match = _KEYWORDS_LABEL_RE.search(stripped)
+            match = _KEYWORDS_LABEL_RE.match(stripped)
             if match:
                 collecting = True
-                remainder = stripped[match.end() :].strip()
+                remainder = (match.group(1) or "").strip()
                 if remainder:
                     captured.append(remainder)
         else:
