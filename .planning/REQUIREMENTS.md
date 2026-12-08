@@ -25,10 +25,10 @@
 
 ### 3. Escala, Subpastas e Cache Local (`PERF`)
 
-- [ ] **PERF-01**: Descobrir PDFs **recursivamente em subpastas** da pasta selecionada, preservando caminho relativo para exibição e caminho completo para abertura confiável do arquivo.
-- [ ] **PERF-02**: Implementar **cache local em SQLite** indexado por caminho + tamanho + `mtime`, reaproveitando metadados já extraídos de PDFs inalterados e reprocessando automaticamente arquivos novos ou modificados.
-- [ ] **PERF-03**: Permitir forçar reprocessamento (limpar/ignorar cache) quando o usuário desejar reextrair tudo.
-- [ ] **PERF-04**: Manter processamento assíncrono em thread com reporte preciso de progresso (quantos vieram do cache vs. lidos do disco), tratamento resiliente de PDFs corrompidos/protegidos e suporte a **cancelamento gracioso**.
+- [x] **PERF-01**: Descobrir PDFs **recursivamente em subpastas** da pasta selecionada, preservando caminho relativo para exibição e caminho completo para abertura confiável do arquivo.
+- [x] **PERF-02**: Implementar **cache local em SQLite** indexado por caminho + tamanho + `mtime`, reaproveitando metadados já extraídos de PDFs inalterados e reprocessando automaticamente arquivos novos ou modificados.
+- [x] **PERF-03**: Permitir forçar reprocessamento (limpar/ignorar cache) quando o usuário desejar reextrair tudo.
+- [x] **PERF-04**: Manter processamento assíncrono em thread com reporte preciso de progresso (quantos vieram do cache vs. lidos do disco), tratamento resiliente de PDFs corrompidos/protegidos e suporte a **cancelamento gracioso**.
 
 ### 4. Busca, Filtros e Análises do Archie (`SRCH` & `ANLZ`)
 
@@ -65,7 +65,7 @@
 |-----------|------|--------|
 | REPO-01, REPO-02, REPO-03, REPO-04 | Fase 1 | Concluída |
 | EXTR-01, EXTR-02, EXTR-03, EXTR-04, EXTR-05, EXTR-06 | Fase 2 | Concluída |
-| PERF-01, PERF-02, PERF-03, PERF-04 | Fase 3 | Pendente |
+| PERF-01, PERF-02, PERF-03, PERF-04 | Fase 3 | Concluída |
 | SRCH-01, SRCH-02, SRCH-03, SRCH-04, SRCH-05, ANLZ-01, ANLZ-02, ANLZ-03 | Fase 4 | Pendente |
 | UI-01, UI-02, UI-03, UI-04, UI-05, UI-06 | Fase 5 | Pendente |
 | DIST-01, DIST-02, DIST-03, DIST-04 | Fase 6 | Pendente |

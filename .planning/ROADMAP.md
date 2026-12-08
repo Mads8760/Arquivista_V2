@@ -8,7 +8,7 @@ Transformação incremental do Agente Arquivista da v1.4 para a v2.0 em **6 fase
 
 - [x] **Fase 1: Fundação, Higiene do Repositório e Ambiente TDD** — Limpar legado/lixo do Windows, estruturar `src/arquivista/` + `tests/` + `legacy/` e configurar `.venv` + `pytest`.
 - [x] **Fase 2: Motor de Extração de PDFs Robusto** — Reconstruir a extração com `pymupdf` (título por layout, autores com acentos, ano validado, palavras-chave multi-linha + stopwords reais, resumo/abstract).
-- [ ] **Fase 3: Escala, Subpastas e Cache Local (SQLite)** — Suporte recursivo a subpastas, cache incremental SQLite por caminho/tamanho/`mtime` e execução assíncrona cancelável.
+- [x] **Fase 3: Escala, Subpastas e Cache Local (SQLite)** — Suporte recursivo a subpastas, cache incremental SQLite por caminho/tamanho/`mtime` e execução assíncrona cancelável.
 - [ ] **Fase 4: Motor de Busca, Filtros e Análises do Archie** — Filtros literais e sem acentos, intervalo de anos, ordenação/CSV sincronizados, co-ocorrência de termos e sugestão de temas.
 - [ ] **Fase 5: Nova Interface Desktop (CustomTkinter) e Visualizações** — Construir UI moderna, filtros em tempo real, painel de detalhes/resumo, gráficos de alto contraste e aba Insights do Archie.
 - [ ] **Fase 6: Empacotamento Windows (`.exe`), Mascote e Release v2.0** — Configurar `sys._MEIPASS`, `Arquivista.spec`, pipeline de build Windows e documentação atualizada.
@@ -86,7 +86,7 @@ Transformação incremental do Agente Arquivista da v1.4 para a v2.0 em **6 fase
 |------|--------|------------|-----------|
 | 1. Fundação, Higiene e TDD | Concluída (2/2 planos) | 4 | 100% |
 | 2. Motor de Extração de PDFs | Concluída (2/2 planos) | 6 | 100% |
-| 3. Escala, Subpastas e Cache | Planejada (2 planos) | 4 | 0% |
+| 3. Escala, Subpastas e Cache | Concluída (2/2 planos) | 4 | 100% |
 | 4. Busca, Filtros e Análises | Pendente | 8 | 0% |
 | 5. Interface CustomTkinter e Gráficos | Pendente | 6 | 0% |
 | 6. Empacotamento Windows e Release | Pendente | 4 | 0% |
