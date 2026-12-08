@@ -11,7 +11,7 @@ from PIL import Image
 from arquivista.paths import get_base_dir
 
 
-def test_paths_helpers_resolve_mascote_icon_and_ctk_assets_in_dev() -> None:
+def test_paths_helpers_resolve_mascote_icon_and_ctk_assets_in_dev(monkeypatch) -> None:
     from arquivista.paths import (
         get_customtkinter_assets_dir,
         get_icon_path,
@@ -31,10 +31,11 @@ def test_paths_helpers_resolve_mascote_icon_and_ctk_assets_in_dev() -> None:
     with Image.open(icon) as ico_img:
         assert ico_img.format == "ICO"
 
+    # Block tkinter import explicitly so this test is OS- and collection-order-independent
+    monkeypatch.setitem(sys.modules, "tkinter", None)
     ctk_assets = get_customtkinter_assets_dir()
     assert ctk_assets.is_dir()
     assert (ctk_assets / "themes" / "blue.json").is_file()
-    assert "tkinter" not in sys.modules
 
 
 def test_paths_helpers_resolve_under_meipass_when_frozen(monkeypatch, tmp_path: Path) -> None:

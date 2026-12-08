@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import importlib.util
 import os
 from pathlib import Path
 import queue
@@ -14,12 +15,7 @@ import pytest
 from arquivista.paths import get_base_dir
 from arquivista.pipeline import ProcessingResult, ProgressEvent
 
-try:
-    import tkinter as _tk  # noqa: F401
-
-    HAS_TK = True
-except ImportError:
-    HAS_TK = False
+HAS_TK = importlib.util.find_spec("tkinter") is not None
 
 
 def test_debounce_scheduler_cancels_previous_timer_and_runs_latest_callback() -> None:
