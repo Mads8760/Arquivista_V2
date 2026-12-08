@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from arquivista.paths import get_resource_path
+from arquivista.paths import get_mascote_path
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,7 +57,7 @@ def load_mascote_image(
     resource_path: Path | None = None,
 ) -> Image.Image | None:
     """Load and resize the Archie mascot PNG; return None gracefully if missing/invalid."""
-    path = resource_path if resource_path is not None else get_resource_path("assets", "mascote.png")
+    path = resource_path if resource_path is not None else get_mascote_path()
     if not path.is_file():
         return None
     try:

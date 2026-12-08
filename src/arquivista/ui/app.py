@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import queue
+import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
@@ -10,6 +11,7 @@ import customtkinter as ctk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 
+from arquivista.paths import get_icon_path
 from arquivista.pipeline import LibraryWorker, ProcessingResult, ProgressEvent
 from arquivista.search import FilterCriteria
 from arquivista.ui.charts import render_dashboard_charts
@@ -47,6 +49,13 @@ class ArchivistWindow(ctk.CTk):
         self.geometry("1280x860")
         self.minsize(1040, 720)
         self.configure(fg_color=self._theme.bg_app)
+        if sys.platform == "win32":
+            icon_path = get_icon_path()
+            if icon_path.is_file():
+                try:
+                    self.iconbitmap(str(icon_path))
+                except Exception:
+                    pass
         self.protocol("WM_DELETE_WINDOW", self.on_closing)
 
         # Tk variables (filter entries omit textvariable so CustomTkinter 6.0 shows placeholders)
