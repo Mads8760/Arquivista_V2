@@ -16,12 +16,12 @@
 
 ### 2. Motor de Extração de PDFs (`EXTR`)
 
-- [ ] **EXTR-01**: Migrar de `fitz` para `import pymupdf`, removendo `time.sleep(0.05)` e os 2.472 registros duplicados/não utilizados de `PALAVRAS_CHAVE_IGNORAR`, substituindo por um conjunto (`frozenset`) limpo e único de stopwords PT/EN realmente aplicado.
-- [ ] **EXTR-02**: Extrair **título** com heurística baseada em layout/tamanho de fonte da 1ª página e filtragem de metadados inválidos (ex.: ignorar `"Microsoft Word"`, `"Untitled"`, nomes de arquivo `.docx`/`.pdf` e cabeçalhos/ISSN).
-- [ ] **EXTR-03**: Extrair **autores** com suporte completo a caracteres Unicode/acentos (ex.: `João`, `Mônica`, `André`, `César`), evitando capturar títulos, universidades ou departamentos como autores.
-- [ ] **EXTR-04**: Extrair **ano de publicação** priorizando padrões de publicação/metadado (`creationDate`/cabeçalho/rodapé) dentro de intervalo válido (`1900 <= ano <= ano_atual + 1`), armazenado como inteiro anulável (`int | None`, nunca exibindo `2023.0` ou `nan`).
-- [ ] **EXTR-05**: Extrair **palavras-chave** com suporte a múltiplas linhas (até o fim do bloco ou início da próxima seção como `Abstract`/`Introdução`), separadores `,`/`;`/`•`/`–` (sem quebrar siglas com ponto) e filtragem pelas stopwords limpas.
-- [ ] **EXTR-06**: Extrair **resumo/abstract** (quando presente nas primeiras páginas) para exibição no painel de detalhes, lendo no máximo as primeiras páginas relevantes (sem parsear o documento inteiro à toa quando já encontrado).
+- [x] **EXTR-01**: Migrar de `fitz` para `import pymupdf`, removendo `time.sleep(0.05)` e os 2.472 registros duplicados/não utilizados de `PALAVRAS_CHAVE_IGNORAR`, substituindo por um conjunto (`frozenset`) limpo e único de stopwords PT/EN realmente aplicado.
+- [x] **EXTR-02**: Extrair **título** com heurística baseada em layout/tamanho de fonte da 1ª página e filtragem de metadados inválidos (ex.: ignorar `"Microsoft Word"`, `"Untitled"`, nomes de arquivo `.docx`/`.pdf` e cabeçalhos/ISSN).
+- [x] **EXTR-03**: Extrair **autores** com suporte completo a caracteres Unicode/acentos (ex.: `João`, `Mônica`, `André`, `César`), evitando capturar títulos, universidades ou departamentos como autores.
+- [x] **EXTR-04**: Extrair **ano de publicação** priorizando padrões de publicação/metadado (`creationDate`/cabeçalho/rodapé) dentro de intervalo válido (`1900 <= ano <= ano_atual + 1`), armazenado como inteiro anulável (`int | None`, nunca exibindo `2023.0` ou `nan`).
+- [x] **EXTR-05**: Extrair **palavras-chave** com suporte a múltiplas linhas (até o fim do bloco ou início da próxima seção como `Abstract`/`Introdução`), separadores `,`/`;`/`•`/`–` (sem quebrar siglas com ponto) e filtragem pelas stopwords limpas.
+- [x] **EXTR-06**: Extrair **resumo/abstract** (quando presente nas primeiras páginas) para exibição no painel de detalhes, lendo no máximo as primeiras páginas relevantes (sem parsear o documento inteiro à toa quando já encontrado).
 
 ### 3. Escala, Subpastas e Cache Local (`PERF`)
 
@@ -64,7 +64,7 @@
 | Requisito | Fase | Status |
 |-----------|------|--------|
 | REPO-01, REPO-02, REPO-03, REPO-04 | Fase 1 | Concluída |
-| EXTR-01, EXTR-02, EXTR-03, EXTR-04, EXTR-05, EXTR-06 | Fase 2 | Pendente |
+| EXTR-01, EXTR-02, EXTR-03, EXTR-04, EXTR-05, EXTR-06 | Fase 2 | Concluída |
 | PERF-01, PERF-02, PERF-03, PERF-04 | Fase 3 | Pendente |
 | SRCH-01, SRCH-02, SRCH-03, SRCH-04, SRCH-05, ANLZ-01, ANLZ-02, ANLZ-03 | Fase 4 | Pendente |
 | UI-01, UI-02, UI-03, UI-04, UI-05, UI-06 | Fase 5 | Pendente |
