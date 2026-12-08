@@ -89,4 +89,4 @@ Transformação incremental do Agente Arquivista da v1.4 para a v2.0 em **6 fase
 | 3. Escala, Subpastas e Cache | Concluída (2/2 planos) | 4 | 100% |
 | 4. Busca, Filtros e Análises | Concluída (2/2 planos) | 8 | 100% |
 | 5. Interface CustomTkinter e Gráficos | Concluída (2/2 planos) | 6 | 100% |
-| 6. Empacotamento Windows e Release | Pendente | 4 | 0% |
+| 6. Empacotamento Windows e Release | Planejada (2 planos) | 4 | 0% |

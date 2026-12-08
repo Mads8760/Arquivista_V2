@@ -3,10 +3,10 @@
 ## Posição Atual
 
 - **Milestone:** v2.0
-- **Fase atual:** Fase 5 concluída (`PASSED`) — pronto para planejar Fase 6 (final!)
-- **Plano atual:** —
-- **Status:** Fase 5 concluída e verificada (`05-VERIFICATION.md`: `PASSED`)
-- **Última atividade:** 2026-12-08 — Execução, fechamento dos 4 gaps de UI (`8c89464`) e verificação independente da Fase 5 (`4563e23`, `0a93879`, `8c89464`, 89 passed / 1 skipped sem warnings).
+- **Fase atual:** Fase 6 (Final) — Empacotamento Windows (`.exe`), Mascote e Release v2.0 (`DIST-01..04`)
+- **Plano atual:** `06-01-PLAN.md` e `06-02-PLAN.md` (aprovados pelo verificador)
+- **Status:** Fase 6 planejada e verificada (`PASS`), pronta para execução
+- **Última atividade:** 2026-12-08 — Planejamento e verificação goal-backward da Fase 6 concluídos (`PASS`).
 
 Progresso geral: `[████████░░] 83% (5/6 fases)`
 
@@ -29,4 +29,4 @@ Progresso geral: `[████████░░] 83% (5/6 fases)`
 
 ## Próxima Ação
 
-Executar `/gsd-plan-phase 6` para planejar a **Fase 6 (Final): Empacotamento Windows (`.exe`), Mascote e Release v2.0** (`DIST-01..04`).
+Executar `/gsd-execute-phase 6` para executar os planos `06-01-PLAN.md` e `06-02-PLAN.md` e concluir o milestone **Agente Arquivista v2.0**.
