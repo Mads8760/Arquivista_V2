@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build / Packaging
+build/
+dist/
+*.spec.bak
+
+# OS / Windows WSL metadata
+*:Zone.Identifier
+.DS_Store
+Thumbs.db
+
+# Local app cache / databases
+*.db
+*.sqlite3
+.arquivista_cache/

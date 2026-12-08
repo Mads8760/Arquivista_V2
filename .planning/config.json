@@ -1,0 +1,22 @@
+{
+  "project_name": "Agente Arquivista",
+  "version": "2.0.0",
+  "mode": "interactive",
+  "depth": "standard",
+  "parallelization": true,
+  "commit_docs": true,
+  "tdd": {
+    "enabled": true,
+    "strict": true,
+    "workflow": "red-green-refactor"
+  },
+  "workflow": {
+    "research": false,
+    "plan_check": true,
+    "verifier": true
+  },
+  "target_platform": {
+    "dev": "linux",
+    "distribution": "windows-exe"
+  }
+}
