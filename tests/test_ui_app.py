@@ -188,17 +188,60 @@ def test_app_and_main_modules_have_valid_ast_and_expected_entrypoint_structure()
     assert "main" in funcs
 
     methods = {
-        node.name for node in classes["ArchivistWindow"].body if isinstance(node, ast.FunctionDef)
+        node.name: node for node in classes["ArchivistWindow"].body if isinstance(node, ast.FunctionDef)
     }
     expected_methods = {
         "on_closing",
         "_poll_queue",
         "_schedule_filter_update",
+        "_reset_filter_inputs",
         "_on_tree_select",
         "_on_tree_double_click",
         "_render_insights",
     }
-    assert expected_methods.issubset(methods)
+    assert expected_methods.issubset(methods.keys())
+
+    # Regression Gap 1 (UI-01): CTkTabview must use light text_on_dark on dark tab buttons
+    tabview_calls = [
+        node
+        for node in ast.walk(app_tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "CTkTabview"
+    ]
+    assert len(tabview_calls) == 1
+    tabview_kw = {kw.arg: ast.unparse(kw.value) for kw in tabview_calls[0].keywords if kw.arg}
+    assert "text_on_dark" in tabview_kw.get("text_color", "")
+    assert "bg_header" in tabview_kw.get("segmented_button_unselected_color", "")
+
+    # Regression Gap 2 (UI-03): _on_select_folder and _handle_done must reset filter inputs/debouncer
+    for method_name in ("_on_select_folder", "_handle_done", "_on_clear_filters"):
+        called_attrs = {
+            node.func.attr
+            for node in ast.walk(methods[method_name])
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+        }
+        assert "_reset_filter_inputs" in called_attrs, f"{method_name} must call _reset_filter_inputs"
+
+    # Regression Gap 3 (UI-04): _on_tree_double_click must guard header/empty clicks via identify_region
+    dbl_attrs = {
+        node.func.attr
+        for node in ast.walk(methods["_on_tree_double_click"])
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+    }
+    assert "identify_region" in dbl_attrs
+    assert "identify_row" in dbl_attrs
+
+    # Regression Gap 4 (UI-03 / CustomTkinter 6.0): CTkEntry with placeholder_text must not set textvariable
+    for node in ast.walk(app_tree):
+        if (
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and node.func.attr == "CTkEntry"
+        ):
+            kw_names = {kw.arg for kw in node.keywords if kw.arg}
+            if "placeholder_text" in kw_names:
+                assert "textvariable" not in kw_names
 
     # Ensure no deprecated fitz, blocking subprocess.run, or artificial time.sleep
     for tree in (app_tree, main_tree):

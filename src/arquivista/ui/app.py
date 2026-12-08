@@ -41,7 +41,6 @@ class ArchivistWindow(ctk.CTk):
             self.after_cancel,
             delay_ms=_DEBOUNCE_MS,
         )
-        self._suspend_filter_trace = False
         self._mascote_ctk_image: ctk.CTkImage | None = None
 
         self.title("Agente Arquivista v2.0")
@@ -50,20 +49,15 @@ class ArchivistWindow(ctk.CTk):
         self.configure(fg_color=self._theme.bg_app)
         self.protocol("WM_DELETE_WINDOW", self.on_closing)
 
-        # Tk variables
+        # Tk variables (filter entries omit textvariable so CustomTkinter 6.0 shows placeholders)
         self._folder_var = tk.StringVar(value="")
         self._status_var = tk.StringVar(value=self._presenter.status_message)
         self._force_reprocess_var = tk.BooleanVar(value=False)
-        self._filter_titulo_var = tk.StringVar(value="")
-        self._filter_autor_var = tk.StringVar(value="")
-        self._filter_ano_var = tk.StringVar(value="")
-        self._filter_kw_var = tk.StringVar(value="")
         self._filter_error_var = tk.StringVar(value="")
         self._footer_count_var = tk.StringVar(value="0 artigos exibidos")
 
         self._configure_ttk_styles()
         self._build_layout()
-        self._bind_filter_traces()
 
         self._poll_after_id = self.after(_POLL_INTERVAL_MS, self._poll_queue)
 
@@ -236,26 +230,29 @@ class ArchivistWindow(ctk.CTk):
             filters.grid_columnconfigure(col, weight=1)
 
         filter_specs = [
-            ("Título:", self._filter_titulo_var, "Buscar título...", 0),
-            ("Autor:", self._filter_autor_var, "Buscar autor...", 2),
-            ("Ano:", self._filter_ano_var, "2024 ou 2020-2024", 4),
-            ("Palavras-chave:", self._filter_kw_var, "Ex: educação, ia", 6),
+            ("Título:", "_entry_titulo", "Buscar título...", 0),
+            ("Autor:", "_entry_autor", "Buscar autor...", 2),
+            ("Ano:", "_entry_ano", "2024 ou 2020-2024", 4),
+            ("Palavras-chave:", "_entry_kw", "Ex: educação, ia", 6),
         ]
-        for label_text, var, placeholder, col_idx in filter_specs:
+        for label_text, attr_name, placeholder, col_idx in filter_specs:
             ctk.CTkLabel(
                 filters,
                 text=label_text,
                 text_color=self._theme.text_primary,
                 font=ctk.CTkFont(family="Georgia", size=11, weight="bold"),
             ).grid(row=0, column=col_idx, padx=(10, 4), pady=(8, 4), sticky="w")
-            ctk.CTkEntry(
+            entry = ctk.CTkEntry(
                 filters,
-                textvariable=var,
                 placeholder_text=placeholder,
                 fg_color=self._theme.bg_app,
                 text_color=self._theme.text_primary,
                 border_color=self._theme.border,
-            ).grid(row=0, column=col_idx + 1, padx=(0, 8), pady=(8, 4), sticky="ew")
+            )
+            entry.grid(row=0, column=col_idx + 1, padx=(0, 8), pady=(8, 4), sticky="ew")
+            entry.bind("<KeyRelease>", lambda _e: self._schedule_filter_update())
+            entry.bind("<<Paste>>", lambda _e: self._schedule_filter_update())
+            setattr(self, attr_name, entry)
 
         ctk.CTkButton(
             filters,
@@ -274,16 +271,16 @@ class ArchivistWindow(ctk.CTk):
             anchor="w",
         ).grid(row=1, column=0, columnspan=9, padx=12, pady=(0, 6), sticky="ew")
 
-        # 4. Main Content Tabs
+        # 4. Main Content Tabs (WCAG AA contrast >= 6.6:1 across all tab states)
         self._tabs = ctk.CTkTabview(
             self,
             fg_color=self._theme.bg_surface,
-            segmented_button_fg_color=self._theme.bg_subtle,
+            segmented_button_fg_color=self._theme.bg_header,
             segmented_button_selected_color=self._theme.accent,
             segmented_button_selected_hover_color=self._theme.accent_hover,
-            segmented_button_unselected_color=self._theme.bg_subtle,
-            segmented_button_unselected_hover_color=self._theme.border,
-            text_color=self._theme.text_primary,
+            segmented_button_unselected_color=self._theme.bg_header,
+            segmented_button_unselected_hover_color=self._theme.text_muted,
+            text_color=self._theme.text_on_dark,
         )
         self._tabs.grid(row=3, column=0, sticky="nsew", padx=14, pady=6)
 
@@ -461,26 +458,21 @@ class ArchivistWindow(ctk.CTk):
         self._insights_box.grid(row=0, column=0, sticky="nsew", padx=8, pady=8)
         self._render_insights()
 
-    def _bind_filter_traces(self) -> None:
-        for var in (
-            self._filter_titulo_var,
-            self._filter_autor_var,
-            self._filter_ano_var,
-            self._filter_kw_var,
-        ):
-            var.trace_add("write", lambda *_: self._schedule_filter_update())
-
     def _schedule_filter_update(self) -> None:
-        if self._suspend_filter_trace:
-            return
         self._filter_debouncer.trigger(self._apply_current_filters)
+
+    def _reset_filter_inputs(self) -> None:
+        self._filter_debouncer.cancel()
+        for entry in (self._entry_titulo, self._entry_autor, self._entry_ano, self._entry_kw):
+            entry.delete(0, tk.END)
+        self._filter_error_var.set("")
 
     def _apply_current_filters(self) -> None:
         criteria = FilterCriteria(
-            titulo=self._filter_titulo_var.get(),
-            autor=self._filter_autor_var.get(),
-            ano=self._filter_ano_var.get(),
-            palavras_chave=self._filter_kw_var.get(),
+            titulo=self._entry_titulo.get(),
+            autor=self._entry_autor.get(),
+            ano=self._entry_ano.get(),
+            palavras_chave=self._entry_kw.get(),
         )
         ok, message = self._presenter.apply_filters(criteria)
         if not ok:
@@ -491,16 +483,7 @@ class ArchivistWindow(ctk.CTk):
         self._refresh_views()
 
     def _on_clear_filters(self) -> None:
-        self._filter_debouncer.cancel()
-        self._suspend_filter_trace = True
-        try:
-            self._filter_titulo_var.set("")
-            self._filter_autor_var.set("")
-            self._filter_ano_var.set("")
-            self._filter_kw_var.set("")
-        finally:
-            self._suspend_filter_trace = False
-        self._filter_error_var.set("")
+        self._reset_filter_inputs()
         self._presenter.clear_filters()
         self._status_var.set(self._presenter.status_message)
         self._refresh_views()
@@ -509,11 +492,11 @@ class ArchivistWindow(ctk.CTk):
         folder = filedialog.askdirectory(title="Selecione a pasta de artigos PDF")
         if not folder:
             return
+        self._reset_filter_inputs()
         self._folder_var.set(folder)
         status = self._presenter.select_folder(folder)
         self._status_var.set(status)
         self._progress_bar.set(0.0)
-        self._filter_error_var.set("")
         self._refresh_views()
 
     def _on_start_processing(self) -> None:
@@ -565,6 +548,7 @@ class ArchivistWindow(ctk.CTk):
         )
 
     def _handle_done(self, result: ProcessingResult) -> None:
+        self._reset_filter_inputs()
         self._progress_bar.set(1.0 if not result.cancelled else self._progress_bar.get())
         self._presenter.load_records(result.records, summary=result)
         self._status_var.set(self._presenter.status_message)
@@ -607,9 +591,17 @@ class ArchivistWindow(ctk.CTk):
         detail = self._presenter.select_row(int(selection[0]))
         self._render_detail_panel(detail)
 
-    def _on_tree_double_click(self, _event=None) -> None:
+    def _on_tree_double_click(self, event=None) -> None:
+        if event is not None:
+            if self._tree.identify_region(event.x, event.y) not in ("cell", "tree"):
+                return
+            row_id = self._tree.identify_row(event.y)
+            if not row_id:
+                return
+            self._tree.selection_set(row_id)
         self._on_tree_select()
-        self._on_open_selected_pdf()
+        if self._presenter.selected_article is not None:
+            self._on_open_selected_pdf()
 
     def _render_detail_panel(self, detail: ArticleDetail | None) -> None:
         if detail is None:

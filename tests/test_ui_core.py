@@ -68,6 +68,7 @@ def test_archie_theme_meets_wcag_aa_contrast() -> None:
         (ARCHIE_THEME.text_muted, ARCHIE_THEME.bg_surface),
         (ARCHIE_THEME.text_muted, ARCHIE_THEME.bg_subtle),
         (ARCHIE_THEME.text_on_dark, ARCHIE_THEME.bg_header),
+        (ARCHIE_THEME.text_on_dark, ARCHIE_THEME.text_muted),
         (ARCHIE_THEME.text_on_dark, ARCHIE_THEME.accent),
         (ARCHIE_THEME.text_on_dark, ARCHIE_THEME.accent_hover),
         (ARCHIE_THEME.text_on_dark, ARCHIE_THEME.danger),
