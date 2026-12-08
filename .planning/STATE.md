@@ -3,10 +3,10 @@
 ## Posição Atual
 
 - **Milestone:** v2.0
-- **Fase atual:** Fase 3 concluída (`PASSED`) — pronto para planejar Fase 4
-- **Plano atual:** —
-- **Status:** Fase 3 concluída e verificada (`03-VERIFICATION.md`: `PASSED`)
-- **Última atividade:** 2026-12-08 — Execução e verificação independente da Fase 3 (`5fe327c`, `1a37854`, 60/60 testes passando sem warnings, 100% cobertura em `cache.py` e `pipeline.py`).
+- **Fase atual:** Fase 4 — Motor de Busca, Filtros e Análises do Archie (`SRCH-01..05`, `ANLZ-01..03`)
+- **Plano atual:** `04-01-PLAN.md` e `04-02-PLAN.md` (aprovados pelo verificador)
+- **Status:** Fase 4 planejada e verificada (`PASS`), pronta para execução
+- **Última atividade:** 2026-12-08 — Planejamento e verificação goal-backward da Fase 4 concluídos (`PASS`).
 
 Progresso geral: `[█████░░░░░] 50% (3/6 fases)`
 
@@ -27,4 +27,4 @@ Progresso geral: `[█████░░░░░] 50% (3/6 fases)`
 
 ## Próxima Ação
 
-Executar `/gsd-plan-phase 4` para planejar a **Fase 4: Motor de Busca, Filtros e Análises do Archie** (`SRCH-01..05`, `ANLZ-01..03`).
+Executar `/gsd-execute-phase 4` para executar os planos `04-01-PLAN.md` e `04-02-PLAN.md` da Fase 4.
