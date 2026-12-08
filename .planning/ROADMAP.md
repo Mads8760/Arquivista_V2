@@ -84,7 +84,7 @@ Transformação incremental do Agente Arquivista da v1.4 para a v2.0 em **6 fase
 
 | Fase | Status | Requisitos | Progresso |
 |------|--------|------------|-----------|
-| 1. Fundação, Higiene e TDD | Pendente | 4 | 0% |
+| 1. Fundação, Higiene e TDD | Planejada (2 planos) | 4 | 0% |
 | 2. Motor de Extração de PDFs | Pendente | 6 | 0% |
 | 3. Escala, Subpastas e Cache | Pendente | 4 | 0% |
 | 4. Busca, Filtros e Análises | Pendente | 8 | 0% |
