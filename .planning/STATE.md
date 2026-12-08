@@ -3,10 +3,10 @@
 ## Posição Atual
 
 - **Milestone:** v2.0
-- **Fase atual:** Fase 2 concluída (`PASSED`) — pronto para planejar Fase 3
-- **Plano atual:** —
-- **Status:** Fase 2 concluída e verificada (`02-VERIFICATION.md`: `PASSED`)
-- **Última atividade:** 2026-12-08 — Execução e verificação independente da Fase 2 (`6e12c44`, `591ba1e`, 48/48 testes passando sem warnings).
+- **Fase atual:** Fase 3 — Escala, Subpastas e Cache Local (SQLite) (`PERF-01..04`)
+- **Plano atual:** `03-01-PLAN.md` e `03-02-PLAN.md` (aprovados pelo verificador)
+- **Status:** Fase 3 planejada e verificada (`PASS`), pronta para execução
+- **Última atividade:** 2026-12-08 — Planejamento e verificação goal-backward da Fase 3 concluídos (`PASS`).
 
 Progresso geral: `[███░░░░░░░] 33% (2/6 fases)`
 
@@ -27,4 +27,4 @@ Progresso geral: `[███░░░░░░░] 33% (2/6 fases)`
 
 ## Próxima Ação
 
-Executar `/gsd-plan-phase 3` para planejar a **Fase 3: Escala, Subpastas e Cache Local (SQLite)** (`PERF-01..04`).
+Executar `/gsd-execute-phase 3` para executar os planos `03-01-PLAN.md` e `03-02-PLAN.md` da Fase 3.
