@@ -283,6 +283,10 @@ class ArchivistWindow(ctk.CTk):
         # 4. Main Content Tabs (WCAG AA contrast >= 6.6:1 across all tab states)
         self._tabs = ctk.CTkTabview(
             self,
+            anchor="nw",
+            corner_radius=10,
+            border_width=1,
+            border_color=self._theme.border,
             fg_color=self._theme.bg_surface,
             segmented_button_fg_color=self._theme.bg_header,
             segmented_button_selected_color=self._theme.accent,
@@ -291,7 +295,7 @@ class ArchivistWindow(ctk.CTk):
             segmented_button_unselected_hover_color=self._theme.text_muted,
             text_color=self._theme.text_on_dark,
         )
-        self._tabs.grid(row=3, column=0, sticky="nsew", padx=14, pady=6)
+        self._tabs.grid(row=3, column=0, sticky="nsew", padx=14, pady=(0, 6))
 
         tab_table = self._tabs.add("Tabela e Detalhes")
         tab_charts = self._tabs.add("Visualização Gráfica")

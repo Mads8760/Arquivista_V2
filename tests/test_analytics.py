@@ -160,3 +160,35 @@ def test_analytics_functions_handle_empty_library_and_have_no_ui_imports() -> No
                 assert alias.name.split(".")[0] not in forbidden
         elif isinstance(node, ast.ImportFrom) and node.module:
             assert node.module.split(".")[0] not in forbidden
+
+
+def test_analytics_filters_sentence_like_cached_keywords_in_frequencies_cooccurrence_and_suggestions() -> None:
+    from arquivista.analytics import (
+        analyze_cooccurrence,
+        count_term_frequencies,
+        suggest_research_topics,
+    )
+
+    polluted_1 = "a discussion is developed about magnetic pickups"
+    polluted_2 = (
+        "a set of bars and tone braces that have acoustic and structural purposes "
+        "and that presented an evolution in form. Finally"
+    )
+    polluted_3 = "Copyright by Sociedade Brasileira de Fisica. Printed in Brazil"
+
+    records = [
+        _rec("1.pdf", ("Educação Musical", "Flauta doce", polluted_1, polluted_2, polluted_3)),
+        _rec("2.pdf", ("Educação Musical", "Flauta doce", polluted_1, polluted_2)),
+    ]
+
+    freqs = count_term_frequencies(records, top_n=10)
+    assert freqs == [("Educação Musical", 2), ("Flauta doce", 2)]
+
+    pairs = analyze_cooccurrence(records, top_n=10)
+    assert pairs == [(("Educação Musical", "Flauta doce"), 2)]
+
+    suggestions = suggest_research_topics(records, max_suggestions=5)
+    for item in suggestions:
+        assert polluted_1 not in item.termos
+        assert polluted_2 not in item.termos
+        assert polluted_3 not in item.termos

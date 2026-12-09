@@ -205,6 +205,69 @@ def test_extract_keywords_english_label_and_missing_returns_empty() -> None:
     assert extract_keywords("Texto acadêmico sem seção de termos.") == []
 
 
+@pytest.mark.parametrize(
+    "good_kw",
+    [
+        "Educação Musical",
+        "música popular brasileira",
+        "Ensino de música na educação básica",
+        "Ph.D.",
+        "U.S.A.",
+        "acoustic guitars",
+    ],
+)
+def test_is_valid_keyword_accepts_legitimate_academic_terms(good_kw: str) -> None:
+    from arquivista.parsing import is_valid_keyword
+
+    assert is_valid_keyword(good_kw) is True
+
+
+@pytest.mark.parametrize(
+    "bad_kw",
+    [
+        "",
+        "a",
+        "pesquisa",
+        "a discussion is developed about magnetic pickups",
+        (
+            "a set of bars and tone braces that have acoustic and structural purposes "
+            "and that presented an evolution in form and complexity"
+        ),
+        "acoustics. 1. Introdu c~ao O violao e um instrumento musical [1]",
+        "acustica. In this article there will be developed a discussion",
+        "Copyright by Sociedade Brasileira de Fisica. Printed in Brazil",
+        "https://doi.org/10.1590/12345",
+        "contato@universidade.edu.br",
+    ],
+)
+def test_is_valid_keyword_rejects_prose_sentences_citations_and_boilerplate(bad_kw: str) -> None:
+    from arquivista.parsing import is_valid_keyword
+
+    assert is_valid_keyword(bad_kw) is False
+
+
+def test_extract_keywords_stops_before_prose_and_numbered_sections_without_blank_line() -> None:
+    from arquivista.parsing import extract_keywords
+
+    # Case 1: Keywords followed directly (no blank line) by body prose and numbered section with inline text
+    text_no_blank = (
+        "Keywords: acoustic guitars, acoustics.\n"
+        "In this article there will be developed a discussion about some of the main aspects "
+        "of the functioning of the acoustic guitars, a discussion is developed about magnetic pickups.\n"
+        "1. Introdução O violão é um instrumento musical da família dos cordófonos [1].\n"
+        "Copyright by Sociedade Brasileira de Física. Printed in Brazil.\n"
+    )
+    assert extract_keywords(text_no_blank) == ["acoustic guitars", "acoustics"]
+
+    # Case 2: Same-line transition from keywords into body prose or numbered heading
+    text_same_line = (
+        "Palavras-chave: Violão, Acústica musical. "
+        "1. Introdução O violão é um instrumento musical com seis cordas, "
+        "com o contorno do corpo em formato de oito.\n"
+    )
+    assert extract_keywords(text_same_line) == ["Violão", "Acústica musical"]
+
+
 def test_extract_abstract_captures_resumo_and_stops_at_keywords() -> None:
     from arquivista.parsing import extract_abstract
 

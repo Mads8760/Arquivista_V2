@@ -209,6 +209,11 @@ def test_app_and_main_modules_have_valid_ast_and_expected_entrypoint_structure()
     tabview_kw = {kw.arg: ast.unparse(kw.value) for kw in tabview_calls[0].keywords if kw.arg}
     assert "text_on_dark" in tabview_kw.get("text_color", "")
     assert "bg_header" in tabview_kw.get("segmented_button_unselected_color", "")
+    # Tabs must be left-aligned ("nw") and match the bordered card styling of controls/filters
+    assert tabview_kw.get("anchor") == "'nw'"
+    assert tabview_kw.get("corner_radius") == "10"
+    assert tabview_kw.get("border_width") == "1"
+    assert "border" in tabview_kw.get("border_color", "")
 
     # Regression Gap 2 (UI-03): _on_select_folder and _handle_done must reset filter inputs/debouncer
     for method_name in ("_on_select_folder", "_handle_done", "_on_clear_filters"):
@@ -259,4 +264,7 @@ def test_archivist_window_smoke_when_tkinter_and_display_available() -> None:
 
     win = ArchivistWindow()
     win.update_idletasks()
+    assert win._tabs.cget("anchor") == "nw"
+    assert win._tabs.cget("corner_radius") == 10
+    assert win._tabs.cget("border_width") == 1
     win.on_closing()

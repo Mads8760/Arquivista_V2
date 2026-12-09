@@ -8,6 +8,7 @@ from itertools import combinations
 from typing import Literal, Sequence
 
 from arquivista.models import ArticleRecord
+from arquivista.parsing import is_valid_keyword
 from arquivista.stopwords import STOPWORDS, normalize_text
 
 SuggestionCategory = Literal["lacuna", "emergente", "aprofundamento"]
@@ -48,6 +49,8 @@ def _collect_normalized_terms(
         unique_keys: set[str] = set()
         for raw_kw in record.palavras_chave:
             display = raw_kw.strip()
+            if not is_valid_keyword(display):
+                continue
             norm = normalize_text(display)
             if not norm or norm in STOPWORDS:
                 continue

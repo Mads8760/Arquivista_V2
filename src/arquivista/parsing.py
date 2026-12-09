@@ -73,12 +73,41 @@ _KEYWORDS_LABEL_RE = re.compile(
     re.IGNORECASE,
 )
 _SECTION_BOUNDARY_RE = re.compile(
-    r"^(?:resumo|abstract|introdu[çc][ãa]o|introduction|refer[êe]ncias|references"
-    r"|sum[áa]rio|issn|doi|\d+\.\s+\w+)(?:\s*[:\-–—]|$)",
+    r"^(?:(?:resumo|abstract|introdu[çc][ãa]o|introduction|refer[êe]ncias|references"
+    r"|sum[áa]rio)(?:\s*[:\-–—]|$)"
+    r"|(?:issn|doi|copyright|©|recebido|received|aceito|accepted)\b"
+    r"|\d{1,2}\.\s+[A-Za-zÀ-ÿ])",
     re.IGNORECASE,
 )
 _KEYWORD_SPLIT_RE = re.compile(r"[,;•–—|]+")
 _DOTTED_ACRONYM_RE = re.compile(r"(?:[A-Za-z]\.){2,}$|Ph\.D\.$")
+_MAX_KEYWORD_LINES = 5
+_MAX_KEYWORD_LENGTH = 60
+_MAX_KEYWORD_WORDS = 6
+_KEYWORD_CITATION_RE = re.compile(r"\[\d+")
+_KEYWORD_URL_OR_EMAIL_RE = re.compile(r"(?:https?://|www\.|@)", re.IGNORECASE)
+_KEYWORD_SENTENCE_BREAK_RE = re.compile(r"(?<!\b[A-Za-z])(?<!Ph\.D)\.\s+")
+_KEYWORD_INLINE_STOP_RE = re.compile(
+    r"(?<!\b[A-Za-z])(?<!Ph\.D)\.\s+(?=(?:\d{1,2}\.\s+\S|\S+(?:\s+\S+){3,}))"
+)
+_KEYWORD_BOILERPLATE_MARKERS: tuple[str, ...] = (
+    "copyright",
+    "printed in",
+    "all rights reserved",
+    "doi:",
+    "issn",
+)
+_KEYWORD_PROSE_PREFIXES: tuple[str, ...] = (
+    "in this article",
+    "in this paper",
+    "this article",
+    "this paper",
+    "este artigo",
+    "neste artigo",
+    "a discussion",
+    "the aim of",
+    "finally",
+)
 
 _ABSTRACT_START_RE = re.compile(r"^(?:resumo|abstract)\s*[:\-–—]?\s*(.*)$", re.IGNORECASE)
 _ABSTRACT_STOP_RE = re.compile(
@@ -165,8 +194,41 @@ def _clean_keyword_token(token: str) -> str:
     return cleaned
 
 
+def is_valid_keyword(token: str) -> bool:
+    """Return True when a keyword token looks like a concise academic term, not prose/boilerplate."""
+    cleaned = _clean_keyword_token(token)
+    if len(cleaned) < 2 or len(cleaned) > _MAX_KEYWORD_LENGTH:
+        return False
+    if not any(ch.isalpha() for ch in cleaned):
+        return False
+    if len(cleaned.split()) > _MAX_KEYWORD_WORDS:
+        return False
+    if "?" in cleaned or "!" in cleaned:
+        return False
+    if _KEYWORD_CITATION_RE.search(cleaned) or _KEYWORD_URL_OR_EMAIL_RE.search(cleaned):
+        return False
+    if _KEYWORD_SENTENCE_BREAK_RE.search(cleaned):
+        return False
+
+    norm = normalize_text(cleaned)
+    if not norm or norm in STOPWORDS:
+        return False
+    if any(marker in norm for marker in _KEYWORD_BOILERPLATE_MARKERS):
+        return False
+    if any(norm.startswith(prefix) for prefix in _KEYWORD_PROSE_PREFIXES):
+        return False
+    return True
+
+
+def _ends_keyword_list_line(line: str, captured: list[str]) -> bool:
+    stripped = line.strip()
+    if not stripped.endswith(".") or _DOTTED_ACRONYM_RE.search(stripped):
+        return False
+    return any(_KEYWORD_SPLIT_RE.search(item) for item in captured)
+
+
 def extract_keywords(text: str) -> list[str]:
-    """Extract multi-line keywords, preserving dotted acronyms and filtering stopwords."""
+    """Extract multi-line keywords, preserving dotted acronyms and filtering stopwords/prose."""
     lines = text.splitlines()
     captured: list[str] = []
     collecting = False
@@ -180,24 +242,32 @@ def extract_keywords(text: str) -> list[str]:
                 remainder = (match.group(1) or "").strip()
                 if remainder:
                     captured.append(remainder)
+                    if _ends_keyword_list_line(remainder, captured):
+                        break
         else:
-            if not stripped or _SECTION_BOUNDARY_RE.match(stripped):
+            if not stripped or _SECTION_BOUNDARY_RE.match(stripped) or len(captured) >= _MAX_KEYWORD_LINES:
                 break
             captured.append(stripped)
+            if _ends_keyword_list_line(stripped, captured):
+                break
 
     if not captured:
         return []
 
     combined = " ".join(captured)
+    inline_stop = _KEYWORD_INLINE_STOP_RE.search(combined)
+    if inline_stop:
+        combined = combined[: inline_stop.start() + 1]
+
     results: list[str] = []
     seen: set[str] = set()
 
     for raw_token in _KEYWORD_SPLIT_RE.split(combined):
         token = _clean_keyword_token(raw_token)
-        if len(token) < 2:
+        if not is_valid_keyword(token):
             continue
         norm = normalize_text(token)
-        if not norm or norm in STOPWORDS or norm in seen:
+        if norm in seen:
             continue
         seen.add(norm)
         results.append(token)
